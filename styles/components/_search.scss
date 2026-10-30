@@ -1,0 +1,44 @@
+.search{
+    background-color: var(--input-bg);
+    border-radius: 20px;
+
+    padding: 10px;
+
+    position: relative;
+    &__input{
+        width: 100%;
+        min-height: 40px;
+
+        border-radius: 10px;
+        border: 2px solid var(--border);
+
+        background-color: var(--input-bg);
+
+        padding-left: 30px;
+    }
+
+    &__button{
+        position: absolute;
+
+        width: 60px;
+
+        right: 15px;
+        top: 21px;
+
+        font-size: 15px;
+        color: var(--text-color);
+        background-color: var(--border);
+        border: 2px solid var(--input-bg);
+        border-radius: 5px;
+    }
+
+    &__svg{
+        position: absolute;
+
+        left: 15px;
+        top: 22px;
+        fill: var(--text-color);
+    }
+}
+
+
