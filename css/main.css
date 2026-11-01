@@ -115,4 +115,16 @@ body {
   left: 15px;
   top: 22px;
   fill: var(--text-color);
+}
+
+.film-card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: aliceblue;
+}
+.film-card__inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
 }/*# sourceMappingURL=main.css.map */
