@@ -59,5 +59,16 @@
         border-radius: 15px;
 
         min-height: 35px;
+        transition: all 0.3s ease-in-out;
+
+        &:hover{
+            background-color: var(--accent);
+            box-shadow: 0 0 35px var( --accent-hover);
+            transform: scale(1.25);
+        }
+        &:active{
+            transition: all 0.1s ease;
+            transform: scale(1);
+        }
     }
 }

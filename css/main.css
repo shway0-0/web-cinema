@@ -5,7 +5,7 @@
   --border-shadow: #34344e;
   --input-bg: #1e1625;
   --accent: #230538;
-  --accent-hover: #0E112A;
+  --accent-hover: #3c1661;
   --bg-light: #9d9da0;
   --cart-light: #c9c9cc;
   --border-light: #bfbfc2;
@@ -66,6 +66,16 @@ body {
   border: 2px solid var(--border);
   border-radius: 15px;
   min-height: 35px;
+  transition: all 0.3s ease-in-out;
+}
+.header__button:hover {
+  background-color: var(--accent);
+  box-shadow: 0 0 35px var(--accent-hover);
+  transform: scale(1.25);
+}
+.header__button:active {
+  transition: all 0.1s ease;
+  transform: scale(1);
 }
 
 .search {
@@ -81,6 +91,7 @@ body {
   border: 2px solid var(--border);
   background-color: var(--input-bg);
   padding-left: 30px;
+  color: var(--text-color);
 }
 .search__button {
   position: absolute;
@@ -92,6 +103,12 @@ body {
   background-color: var(--border);
   border: 2px solid var(--input-bg);
   border-radius: 5px;
+  transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out, transform 0.2s ease-in-out;
+}
+.search__button:hover {
+  background-color: var(--accent);
+  box-shadow: 0 0 35px var(--accent-hover);
+  transform: scale(1.1);
 }
 .search__svg {
   position: absolute;
