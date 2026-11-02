@@ -1,6 +1,11 @@
 import { getMovies } from "./api/movies-api.js";
 import { createCard } from "./ui/render-movies.js";
+import { initMovieEvents } from "./ui/movie-events.js";
 
 const data = await getMovies()
-console.log(data)
+
 createCard(data.results)
+
+initMovieEvents((result) => {
+   window.location.href = `movie.html?id=${result}`;
+})

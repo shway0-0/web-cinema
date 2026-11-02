@@ -1,6 +1,6 @@
 import { API_KEY } from "../config.js";
 
-const url = 'https://api.themoviedb.org/3/movie/popular'
+export const url = 'https://api.themoviedb.org/3/movie/popular'
 
 export async function getMovies() {
     const response = await fetch(url, {
