@@ -1,4 +1,3 @@
-// Подключается в <head> без defer, чтобы тема применилась до отрисовки страницы и не было мигания
 const THEME_KEY = 'theme'
 
 function getSavedTheme() {
@@ -29,7 +28,6 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             localStorage.setItem(THEME_KEY, nextTheme)
         } catch {
-            // localStorage недоступен (приватный режим) — тема просто не сохранится
         }
     })
 })

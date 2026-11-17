@@ -1,7 +1,7 @@
 import { API_KEY } from "../config.js";
 
 export async function getFilmData(filmId){
-    const url = `https://api.themoviedb.org/3/movie/${encodeURIComponent(filmId)}?append_to_response=credits,videos,images&language=ru-RU`
+    const url = `https://api.themoviedb.org/3/movie/${encodeURIComponent(filmId)}?append_to_response=credits,videos,images&language=ru-RU&include_video_language=ru,en`
 
     const response = await fetch(url, {
         headers: {
@@ -17,7 +17,7 @@ export async function getFilmData(filmId){
 
     return {
         id: filmId,
-        title: film.original_title,
+        title: film.title,
         poster_path: film.poster_path,
         overview: film.overview,
         release_date: film.release_date,
