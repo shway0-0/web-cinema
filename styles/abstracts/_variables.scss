@@ -1,21 +1,34 @@
 :root {
-    --bg-main: #1a162c;
-    --cart-bg: #202036;
-    --border: #34344e;
-    --border-shadow: #34344e;
-    --input-bg: #1e1625;;
+    --bg-main: #1f1712;
+    --cart-bg: #2a1f18;
+    --border: #4a3628;
+    --border-shadow: #5c4330;
+    --input-bg: #251b15;
 
-    --accent: #230538;
-    --accent-hover: #3c1661;
+    --accent: #6b4226;
+    --accent-hover: #8a5a36;
 
-    --bg-light: #9d9da0;
-    --cart-light: #c9c9cc;
-    --border-light: #bfbfc2;
-    --card-inner-light: #a7a7aa;
+    --bg-light: #f3ede4;
+    --cart-light: #fffaf3;
+    --border-light: #e0d4c3;
+    --card-inner-light: #ebe2d5;
 
-    --accent-light: #326885;
-    --accent-hover-light: #347ca3;
+    --accent-light: #b5703a;
+    --accent-hover-light: #9a5c2c;
 
-    --text-color: #a5a3a3;
+    --text-color: #d9c8b4;
 
+}
+
+:root[data-theme="light"] {
+    --bg-main: var(--bg-light);
+    --cart-bg: var(--cart-light);
+    --border: var(--border-light);
+    --border-shadow: var(--border-light);
+    --input-bg: var(--card-inner-light);
+
+    --accent: var(--accent-light);
+    --accent-hover: var(--accent-hover-light);
+
+    --text-color: #3b2a1e;
 }
