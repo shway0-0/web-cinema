@@ -6,6 +6,6 @@ const data = await getMovies()
 
 createCard(data.results)
 
-initMovieEvents((result) => {
-   window.location.href = `movie.html?id=${result}`;
+initMovieEvents((filmId) => {
+    window.location.href = `movie.html?id=${encodeURIComponent(filmId)}`;
 })
