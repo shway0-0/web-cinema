@@ -1,19 +1,11 @@
-import { API_KEY } from "../config.js";
+import { tmdbRequest } from "./tmdb.js";
 
 export async function getFilmData(filmId){
-    const url = `https://api.themoviedb.org/3/movie/${encodeURIComponent(filmId)}?append_to_response=credits,videos,images&language=ru-RU&include_video_language=ru,en`
-
-    const response = await fetch(url, {
-        headers: {
-            'Authorization': `Bearer ${API_KEY}`
-        }
+    const film = await tmdbRequest(`/movie/${encodeURIComponent(filmId)}`, {
+        append_to_response: 'credits,videos,images',
+        language: 'ru-RU',
+        include_video_language: 'ru,en'
     })
-
-    if (!response.ok){
-        throw new Error(`ошибка данных от API: ${response.status}`)
-    }
-
-    const film = await response.json()
 
     return {
         id: filmId,
