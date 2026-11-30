@@ -134,6 +134,7 @@ body {
   align-items: center;
 }
 .film-card__inner {
+  color: var(--text-color);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
@@ -141,6 +142,7 @@ body {
   width: 75%;
 }
 .film-card__button {
+  color: inherit;
   background-color: var(--bg-main);
   border: none;
 }

@@ -4,6 +4,7 @@
     align-items: center;
     
     &__inner{
+        color: var(--text-color);
         display: grid;
         grid-template-columns: repeat(4, 1fr);
 
@@ -14,6 +15,7 @@
         
     }
     &__button{
+        color: inherit;
         background-color: var(--bg-main);
         border: none;
     }
