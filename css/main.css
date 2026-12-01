@@ -328,5 +328,10 @@ body {
     font-size: 28px;
   }
 }
+.credits {
+  width: 75%;
+  margin: 30px auto;
+  color: var(--text-color);
+}
 
 /*# sourceMappingURL=main.css.map */

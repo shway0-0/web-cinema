@@ -1,20 +1,11 @@
-import { API_KEY } from "../config.js";
-
-const BASE_URL = 'https://api.themoviedb.org/3'
-
 export async function tmdbRequest(path, params = {}) {
-    
-    const url = new URL(BASE_URL + path)
+    const url = new URL('/api' + path, window.location.origin)
 
     for (const [key, value] of Object.entries(params)) {
         url.searchParams.set(key, value)
     }
 
-    const response = await fetch(url, {
-        headers: {
-            'Authorization': `Bearer ${API_KEY}`
-        }
-    })
+    const response = await fetch(url)
 
     if (!response.ok){
         throw new Error(`ошибка данных от API: ${response.status}`)

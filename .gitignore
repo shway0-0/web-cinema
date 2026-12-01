@@ -1,2 +1,6 @@
 # Секретные ключи (не коммитить)
 javascript/config.js
+.env
+.env.*
+!.env.example
+node_modules/

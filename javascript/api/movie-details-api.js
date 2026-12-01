@@ -1,11 +1,7 @@
 import { tmdbRequest } from "./tmdb.js";
 
 export async function getFilmData(filmId){
-    const film = await tmdbRequest(`/movie/${encodeURIComponent(filmId)}`, {
-        append_to_response: 'credits,videos,images',
-        language: 'ru-RU',
-        include_video_language: 'ru,en'
-    })
+    const film = await tmdbRequest(`/movie/${encodeURIComponent(filmId)}`)
 
     return {
         id: filmId,

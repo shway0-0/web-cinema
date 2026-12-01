@@ -1,0 +1,12 @@
+{
+    "name": "web-cinema",
+    "private": true,
+    "type": "module",
+    "engines": {
+        "node": "24.x"
+    },
+    "scripts": {
+        "start": "node --env-file-if-exists=.env server.js",
+        "test": "node --test"
+    }
+}
