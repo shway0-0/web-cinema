@@ -1,5 +1,7 @@
+import { API_ORIGIN } from './origin.js'
+
 export async function tmdbRequest(path, params = {}) {
-    const url = new URL('/api' + path, window.location.origin)
+    const url = new URL('/api' + path, API_ORIGIN)
 
     for (const [key, value] of Object.entries(params)) {
         url.searchParams.set(key, value)

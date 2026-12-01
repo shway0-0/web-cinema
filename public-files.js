@@ -1,0 +1,20 @@
+export const publicFiles = new Set([
+    '/index.html',
+    '/movie.html',
+    '/css/main.css',
+    '/css/main.css.map',
+    '/css/normalize.css',
+    '/javascript/main.js',
+    '/javascript/move.js',
+    '/javascript/search.js',
+    '/javascript/theme.js',
+    '/javascript/api/origin.js',
+    '/javascript/api/tmdb.js',
+    '/javascript/api/movie-details-api.js',
+    '/javascript/api/movies-by-genre-api.js',
+    '/javascript/api/popular-movies-api.js',
+    '/javascript/api/search-movies-api.js',
+    '/javascript/ui/movie-events.js',
+    '/javascript/ui/render-movie-details.js',
+    '/javascript/ui/render-movies.js'
+])

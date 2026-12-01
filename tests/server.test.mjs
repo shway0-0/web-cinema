@@ -66,6 +66,21 @@ test('Служебные файлы недоступны', async () => {
     }
 })
 
+test('Браузер может читать ответы API с сайта на GitHub Pages', async () => {
+    const origin = 'https://shway0-0.github.io'
+    for (const [path, status] of [['/movie/popular', 200], ['/movie/404', 404]]) {
+        const response = await fetch(address + '/api' + path, { headers: { Origin: origin } })
+        assert.equal(response.status, status)
+        assert.equal(response.headers.get('Access-Control-Allow-Origin'), origin)
+        assert.equal(response.headers.get('Vary'), 'Origin')
+    }
+
+    const response = await fetch(address + '/api/movie/popular', {
+        headers: { Origin: 'https://another-user.github.io' }
+    })
+    assert.equal(response.headers.get('Access-Control-Allow-Origin'), null)
+})
+
 test('Каталог, поиск, жанры и карточка используют нужные маршруты TMDB', async () => {
     const routes = [
         ['/movie/popular', {}],

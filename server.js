@@ -1,33 +1,15 @@
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { extname } from 'node:path'
+import { publicFiles } from './public-files.js'
 
 const API_TOKEN = process.env.TMDB_READ_TOKEN?.trim()
 const PORT = Number(process.env.PORT ?? 3000)
+const PAGES_ORIGIN = 'https://shway0-0.github.io'
 
 if (!API_TOKEN) {
     throw new Error('Для запуска укажите TMDB_READ_TOKEN.')
 }
-
-const publicFiles = new Set([
-    '/index.html',
-    '/movie.html',
-    '/css/main.css',
-    '/css/main.css.map',
-    '/css/normalize.css',
-    '/javascript/main.js',
-    '/javascript/move.js',
-    '/javascript/search.js',
-    '/javascript/theme.js',
-    '/javascript/api/tmdb.js',
-    '/javascript/api/movie-details-api.js',
-    '/javascript/api/movies-by-genre-api.js',
-    '/javascript/api/popular-movies-api.js',
-    '/javascript/api/search-movies-api.js',
-    '/javascript/ui/movie-events.js',
-    '/javascript/ui/render-movie-details.js',
-    '/javascript/ui/render-movies.js'
-])
 
 const contentTypes = {
     '.html': 'text/html',
@@ -101,6 +83,10 @@ const server = createServer(async (request, response) => {
         return sendError(response, 400, 'Некорректный адрес.')
     }
     if (url.pathname.startsWith('/api/')) {
+        response.setHeader('Vary', 'Origin')
+        if (request.headers.origin === PAGES_ORIGIN) {
+            response.setHeader('Access-Control-Allow-Origin', PAGES_ORIGIN)
+        }
         return sendMovies(url, response)
     }
 

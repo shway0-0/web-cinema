@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: web-cinema-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: TMDB_READ_TOKEN
+        sync: false
