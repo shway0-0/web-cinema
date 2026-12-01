@@ -2,6 +2,8 @@
 
 Web Cinema — мой первый полноценный проект. Это каталог фильмов с поиском по названию и подборками по жанрам. Сайт рассчитан только на ПК.
 
+[Открыть демо Web Cinema](https://shway0-0.github.io/web-cinema/)
+
 ## Стек
 
 HTML, SCSS, JavaScript, Node.js и TMDB API.
@@ -22,19 +24,4 @@ GitHub Pages раздаёт HTML, CSS и JavaScript. Когда посетите
 
 Перед первым деплоем перевыпустите прежний токен: он попадал в историю этого репозитория. Удаление файла из последней версии оставляет его в старых коммитах. Сохраните новое значение только в Render и в локальном `.env`.
 
-## Локальный запуск
 
-1. Установите Node.js 24.
-2. Скопируйте `.env.example` в `.env` и укажите в `TMDB_READ_TOKEN` свой API Read Access Token без префикса `Bearer`. Его можно получить в [настройках TMDB](https://www.themoviedb.org/settings/api).
-3. Из корня проекта выполните `npm ci`, затем `npm start`. Откройте [localhost:3000](http://localhost:3000). Локально страницы и API работают на одном порту.
-
-Проверки запускаются командой `npm test` и работают без настоящего токена.
-
-## Публикация
-
-1. Отправьте файлы проекта в ветку `main` на GitHub, включая `render.yaml` и папку `.github/workflows`. Локальные `.env` и `javascript/config.js` исключены из Git.
-2. В панели Render выберите **New → Blueprint**, подключите репозиторий и выберите ветку `main`. Render прочитает настройки бесплатного веб-сервиса из `render.yaml`. Введите значение `TMDB_READ_TOKEN` в поле Render и примените настройки. [Панель Render](https://dashboard.render.com/)
-3. Когда сервис получит статус **Live**, скопируйте его адрес вида `https://имя-сервиса.onrender.com`. Откройте по этому адресу `/api/movie/popular`. В ответе должен быть JSON со списком `results`.
-4. В GitHub откройте **Settings → Secrets and variables → Actions → Variables → New repository variable**. Создайте `API_ORIGIN` со скопированным HTTPS-адресом Render, без пути `/api`. Токен TMDB для GitHub не требуется.
-5. В **Settings → Pages → Build and deployment → Source** выберите **GitHub Actions**. Во вкладке **Actions** откройте процесс публикации Pages и нажмите **Run workflow** для ветки `main`. Повторите запуск, если позднее поменяете `API_ORIGIN`.
-6. После успешной публикации откройте [Web Cinema на GitHub Pages](https://shway0-0.github.io/web-cinema/), найдите фильм и перейдите в его карточку. В инструментах разработчика на вкладке **Network** запросы каталога должны идти на адрес Render.
